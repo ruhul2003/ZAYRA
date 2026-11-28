@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Heart, Plus } from "lucide-react";
+import { Heart, Plus, Star } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/api";
 import ProductImage from "./ProductImage";
@@ -32,9 +32,9 @@ export default function ProductCard({ product }) {
         </Link>
 
         {/* Badge */}
-        {product.badge && (
+        {(product.badge || (product.stock > 0 && product.stock <= 15)) && (
           <span className="absolute top-3 left-3 rounded-full bg-alabaster/90 backdrop-blur-xs px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-obsidian">
-            {product.badge}
+            {product.badge || "Low Stock"}
           </span>
         )}
 
@@ -109,11 +109,19 @@ export default function ProductCard({ product }) {
           {product.name}
         </Link>
 
-        <div className="flex items-center gap-2 text-sm">
-          <span className="font-medium text-obsidian">{formatPrice(product.price)}</span>
-          {product.compareAtPrice && (
-            <span className="text-xs text-stone line-through">
-              {formatPrice(product.compareAtPrice)}
+        <div className="flex items-center justify-between gap-2 text-sm">
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-obsidian">{formatPrice(product.price)}</span>
+            {product.compareAtPrice && (
+              <span className="text-xs text-stone line-through">
+                {formatPrice(product.compareAtPrice)}
+              </span>
+            )}
+          </div>
+          {product.rating && (
+            <span className="inline-flex items-center gap-1 text-xs text-stone">
+              <Star className="h-3 w-3 fill-terracotta text-terracotta" />
+              {product.rating}
             </span>
           )}
         </div>
