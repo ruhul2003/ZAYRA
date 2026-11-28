@@ -34,6 +34,7 @@ const orderSchema = new mongoose.Schema(
       enum: ["card", "cod"],
       default: "card",
     },
+    note: { type: String, default: "", maxlength: 300 },
     promoCode: { type: String, default: "" },
     subtotal: { type: Number, required: true },
     shippingCost: { type: Number, default: 0 },
