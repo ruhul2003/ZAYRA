@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { label: "Men", href: "/shop?category=Men" },
   { label: "Outerwear", href: "/shop?category=Outerwear" },
   { label: "Knitwear", href: "/shop?category=Knitwear" },
-  { label: "Tailoring", href: "/shop?category=Tailoring" },
+  { label: "Lookbook", href: "/lookbook" },
 ];
 
 export default function Navbar() {
@@ -41,6 +41,17 @@ export default function Navbar() {
     setMobileOpen(false);
     setSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     if (!searchOpen) return;
