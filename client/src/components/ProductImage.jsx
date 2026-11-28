@@ -9,6 +9,7 @@ export default function ProductImage({
   fallbackTitle = "ZAYRA",
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   if (!src || failed) {
     return (
@@ -28,8 +29,11 @@ export default function ProductImage({
       src={src}
       alt={alt}
       loading="lazy"
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
-      className={className}
+      className={`${className} transition-opacity duration-500 ${
+        loaded ? "opacity-100" : "opacity-85"
+      }`}
     />
   );
 }
