@@ -116,6 +116,11 @@ export default function Footer() {
                     Knitwear
                   </Link>
                 </li>
+                <li>
+                  <Link href="/lookbook" className="hover:text-white transition-colors">
+                    Lookbook AW26
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -140,8 +145,13 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/login" className="hover:text-white transition-colors">
-                    Sign In
+                  <Link href="/faq" className="hover:text-white transition-colors">
+                    Client Care & FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="hover:text-white transition-colors">
+                    Our Story
                   </Link>
                 </li>
               </ul>
