@@ -7,6 +7,7 @@ import { fetchProducts } from "@/lib/catalog";
 import ProductCard from "@/components/ProductCard";
 
 const CATEGORIES = ["All", "Women", "Men", "Outerwear", "Knitwear", "Tailoring", "Accessories"];
+const COLLECTIONS = ["All", "Atelier AW26", "Monolith Essentials", "Nocturne Edit"];
 const SORT_OPTIONS = [
   { value: "featured", label: "Featured" },
   { value: "price-asc", label: "Price: Low to High" },
@@ -161,6 +162,30 @@ export default function ShopClient({ initialProducts = [] }) {
               ))}
             </select>
           </div>
+        </div>
+
+        {/* Collection Filter Chips */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] uppercase tracking-[0.16em] text-stone mr-1">
+            Collection:
+          </span>
+          {COLLECTIONS.map((col) => {
+            const active = (urlCollection || "All") === col;
+            return (
+              <button
+                key={col}
+                type="button"
+                onClick={() => updateUrl({ collection: col === "All" ? "" : col })}
+                className={`rounded-full px-3.5 py-1 text-[11px] transition-colors ${
+                  active
+                    ? "bg-terracotta text-white"
+                    : "bg-sand/70 text-charcoal hover:bg-sand"
+                }`}
+              >
+                {col}
+              </button>
+            );
+          })}
         </div>
       </div>
 
