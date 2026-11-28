@@ -120,7 +120,8 @@ export function StoreProvider({ children }) {
 
   const clearCart = useCallback(() => {
     setCart([]);
-  }, []);
+    showToast("Shopping bag cleared");
+  }, [showToast]);
 
   const toggleWishlist = useCallback(
     async (slug, productName = "Piece") => {
