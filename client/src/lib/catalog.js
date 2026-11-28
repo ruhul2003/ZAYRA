@@ -431,3 +431,19 @@ export async function fetchProductBySlug(slug) {
     return { product, related, source: "local-fallback" };
   }
 }
+
+export async function fetchCollectionsSummary() {
+  try {
+    const res = await fetch(`${API_URL}/api/products/collections/summary`, {
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error("Summary error");
+    return await res.json();
+  } catch {
+    const counts = FALLBACK_PRODUCTS.reduce((acc, item) => {
+      acc[item.collectionName] = (acc[item.collectionName] || 0) + 1;
+      return acc;
+    }, {});
+    return { collections: counts, source: "local-fallback" };
+  }
+}
