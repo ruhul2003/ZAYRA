@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Truck, RefreshCw } from "lucide-react";
 import { fetchProducts } from "@/lib/catalog";
 import HomeCatalogSection from "@/components/HomeCatalogSection";
+import LookbookSection from "@/components/LookbookSection";
+import AtelierBanner from "@/components/AtelierBanner";
 import ProductImage from "@/components/ProductImage";
 
 export const dynamic = "force-dynamic";
@@ -180,6 +182,12 @@ export default async function HomePage() {
 
       {/* Interactive Seasonal Capsule Grid */}
       <HomeCatalogSection initialProducts={products} />
+
+      {/* Seasonal Editorial Lookbook */}
+      <LookbookSection />
+
+      {/* Atelier Dispatch Banner */}
+      <AtelierBanner />
 
       {/* Craftsmanship Manifesto Split */}
       <section className="border-y border-hairline bg-sand/60">
