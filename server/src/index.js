@@ -56,6 +56,15 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/newsletter", newsletterRoutes);
 
+app.use((req, res) => {
+  res.status(404).json({ error: `Route ${req.method} ${req.originalUrl} not found.` });
+});
+
+app.use((err, req, res, _next) => {
+  console.error("[ZAYRA API Error]", err);
+  res.status(err.status || 500).json({ error: err.message || "Internal server error." });
+});
+
 async function ensureInitialSeed() {
   if (!isDbConnected()) return;
   try {
