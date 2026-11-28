@@ -11,6 +11,9 @@ import {
   ChevronDown,
   X,
   ArrowLeft,
+  Share2,
+  Plus,
+  Minus,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/api";
@@ -18,15 +21,25 @@ import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 
 export default function ProductDetailClient({ product, related = [] }) {
-  const { addToCart, wishlistSlugs, toggleWishlist } = useStore();
+  const { addToCart, wishlistSlugs, toggleWishlist, showToast } = useStore();
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0]?.name || "Default");
   const [selectedSize, setSelectedSize] = useState(product.sizes?.[1] || product.sizes?.[0] || "M");
+  const [quantity, setQuantity] = useState(1);
   const [openAccordion, setOpenAccordion] = useState("fabric");
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   const isSaved = wishlistSlugs.includes(product.slug);
   const images = product.images?.length ? product.images : [""];
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast("Product link copied to clipboard");
+    } catch {
+      showToast("Copy link from your address bar");
+    }
+  };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -96,15 +109,20 @@ export default function ProductDetailClient({ product, related = [] }) {
           </h1>
           {product.subtitle && <p className="mt-1.5 text-sm text-stone">{product.subtitle}</p>}
 
-          <div className="mt-5 flex items-baseline gap-3">
-            <span className="text-2xl font-semibold text-obsidian">
-              {formatPrice(product.price)}
-            </span>
-            {product.compareAtPrice && (
-              <span className="text-sm text-stone line-through">
-                {formatPrice(product.compareAtPrice)}
+          <div className="mt-5 flex items-baseline justify-between gap-3">
+            <div className="flex items-baseline gap-3">
+              <span className="text-2xl font-semibold text-obsidian">
+                {formatPrice(product.price)}
               </span>
-            )}
+              {product.compareAtPrice && (
+                <span className="text-sm text-stone line-through">
+                  {formatPrice(product.compareAtPrice)}
+                </span>
+              )}
+            </div>
+            <span className="text-xs text-moss font-medium">
+              {product.stock > 0 ? `In Stock (${product.stock} left)` : "Made to Order"}
+            </span>
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-charcoal">{product.description}</p>
@@ -176,18 +194,38 @@ export default function ProductDetailClient({ product, related = [] }) {
           </div>
 
           {/* CTA Buttons */}
-          <div className="mt-8 flex gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center rounded-full border border-hairline bg-paper px-2 py-1.5">
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                className="p-2 text-charcoal hover:text-obsidian"
+                aria-label="Decrease quantity"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <span className="px-3 text-xs font-medium">{quantity}</span>
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.min(5, q + 1))}
+                className="p-2 text-charcoal hover:text-obsidian"
+                aria-label="Increase quantity"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
             <button
               type="button"
               onClick={() =>
                 addToCart(product, {
                   size: selectedSize,
                   color: selectedColor,
+                  quantity,
                 })
               }
-              className="flex-1 rounded-full bg-obsidian py-4 text-xs font-medium uppercase tracking-[0.2em] text-alabaster hover:bg-terracotta transition-colors"
+              className="flex-1 rounded-full bg-obsidian py-4 px-6 text-xs font-medium uppercase tracking-[0.2em] text-alabaster hover:bg-terracotta transition-colors"
             >
-              Add to Bag — {formatPrice(product.price)}
+              Add to Bag — {formatPrice(product.price * quantity)}
             </button>
             <button
               type="button"
@@ -200,6 +238,14 @@ export default function ProductDetailClient({ product, related = [] }) {
               aria-label="Save to wishlist"
             >
               <Heart className="h-4 w-4" fill={isSaved ? "currentColor" : "none"} />
+            </button>
+            <button
+              type="button"
+              onClick={handleShare}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline bg-paper text-obsidian hover:border-obsidian transition-colors"
+              aria-label="Share product"
+            >
+              <Share2 className="h-4 w-4" />
             </button>
           </div>
 
