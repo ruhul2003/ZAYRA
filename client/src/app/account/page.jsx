@@ -138,7 +138,8 @@ export default function AccountPage() {
                     <div>
                       <p className="text-sm font-semibold text-obsidian">{order.orderNumber}</p>
                       <p className="text-xs text-stone">
-                        {new Date(order.createdAt).toLocaleDateString()}
+                        {new Date(order.createdAt).toLocaleDateString()} ·{" "}
+                        {order.shippingAddress?.city}, {order.shippingAddress?.country}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
