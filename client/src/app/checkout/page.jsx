@@ -20,6 +20,7 @@ export default function CheckoutPage() {
   const [postalCode, setPostalCode] = useState("");
   const [country, setCountry] = useState("United States");
   const [paymentMethod, setPaymentMethod] = useState("card");
+  const [note, setNote] = useState("");
   const [promoCode, setPromoCode] = useState("");
   const [appliedPromo, setAppliedPromo] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -78,6 +79,7 @@ export default function CheckoutPage() {
           },
           paymentMethod,
           promoCode: appliedPromo,
+          note: note.trim(),
         }),
       });
       setConfirmedOrder(res.order);
@@ -273,6 +275,19 @@ export default function CheckoutPage() {
                   className="w-full rounded-xl border border-hairline bg-alabaster px-4 py-3 text-sm focus:border-obsidian focus:outline-none"
                 />
               </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-xs uppercase tracking-[0.14em] text-stone mb-1.5">
+                  Delivery Note (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="Leave with concierge or ring bell upon arrival"
+                  className="w-full rounded-xl border border-hairline bg-alabaster px-4 py-3 text-sm focus:border-obsidian focus:outline-none"
+                />
+              </div>
             </div>
           </div>
 
@@ -369,6 +384,10 @@ export default function CheckoutPage() {
                 Apply
               </button>
             </form>
+            <p className="mt-2 text-[11px] text-stone">
+              Active codes: <span className="font-medium text-charcoal">ZAYRA10</span> (10% off) ·{" "}
+              <span className="font-medium text-charcoal">ATELIER15</span> (15% off)
+            </p>
 
             <div className="mt-6 space-y-2.5 border-t border-hairline pt-5 text-sm">
               <div className="flex justify-between">
