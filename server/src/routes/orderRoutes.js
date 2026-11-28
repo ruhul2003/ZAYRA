@@ -21,7 +21,8 @@ function generateOrderNumber() {
 // POST /api/orders
 router.post("/", optionalAuth, async (req, res) => {
   try {
-    const { items, shippingAddress, paymentMethod = "card", promoCode = "" } = req.body || {};
+    const { items, shippingAddress, paymentMethod = "card", promoCode = "", note = "" } =
+      req.body || {};
 
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ error: "Your shopping bag is empty." });
@@ -89,6 +90,7 @@ router.post("/", optionalAuth, async (req, res) => {
         country: shippingAddress.country,
       },
       paymentMethod: paymentMethod === "cod" ? "cod" : "card",
+      note: String(note || "").trim().slice(0, 300),
       promoCode: discountRate > 0 ? normalizedPromo : "",
       subtotal,
       shippingCost,
@@ -125,6 +127,26 @@ router.get("/my", requireAuth, async (req, res) => {
   } catch (error) {
     console.error("[GET /api/orders/my]", error);
     return res.status(500).json({ error: "Failed to load orders." });
+  }
+});
+
+// GET /api/orders/:orderNumber
+router.get("/:orderNumber", optionalAuth, async (req, res) => {
+  try {
+    if (!isDbConnected()) {
+      return res.status(503).json({ error: "Database connection required to look up orders." });
+    }
+    const order = await Order.findOne({ orderNumber: req.params.orderNumber }).lean();
+    if (!order) {
+      return res.status(404).json({ error: "Order not found." });
+    }
+    if (order.userId && req.user?.id !== order.userId) {
+      return res.status(403).json({ error: "Access denied for this order." });
+    }
+    return res.json({ order });
+  } catch (error) {
+    console.error("[GET /api/orders/:orderNumber]", error);
+    return res.status(500).json({ error: "Failed to load order details." });
   }
 });
 
