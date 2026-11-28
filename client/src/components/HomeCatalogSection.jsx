@@ -25,7 +25,8 @@ export default function HomeCatalogSection({ initialProducts = [] }) {
             Curated Edit · AW26
           </p>
           <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl text-obsidian tracking-tight">
-            The Seasonal Capsule
+            The Seasonal Capsule{" "}
+            <span className="text-lg font-sans font-normal text-stone">({filtered.length})</span>
           </h2>
         </div>
 
@@ -50,11 +51,17 @@ export default function HomeCatalogSection({ initialProducts = [] }) {
         </div>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {filtered.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
-      </div>
+      {filtered.length === 0 ? (
+        <p className="mt-12 text-center text-sm text-stone">
+          No pieces available in {activeCategory} right now.
+        </p>
+      ) : (
+        <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {filtered.map((product) => (
+            <ProductCard key={product.slug} product={product} />
+          ))}
+        </div>
+      )}
 
       <div className="mt-14 flex justify-center">
         <Link
