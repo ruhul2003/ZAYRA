@@ -17,6 +17,7 @@ export default function CartDrawer() {
     setIsBagOpen,
     updateQuantity,
     removeFromCart,
+    clearCart,
   } = useStore();
 
   if (!isBagOpen) return null;
@@ -173,7 +174,7 @@ export default function CartDrawer() {
               <span className="font-semibold text-obsidian">{formatPrice(cartSubtotal)}</span>
             </div>
             <p className="mt-1 text-[11px] text-stone">
-              Taxes and promo codes calculated at checkout.
+              Estimated courier delivery: 2–4 business days. Taxes calculated at checkout.
             </p>
             <div className="mt-4 flex flex-col gap-2.5">
               <Link
@@ -184,13 +185,22 @@ export default function CartDrawer() {
                 Proceed to Checkout
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-              <button
-                type="button"
-                onClick={() => setIsBagOpen(false)}
-                className="w-full rounded-full border border-hairline py-2.5 text-xs uppercase tracking-[0.16em] text-charcoal hover:border-obsidian transition-colors"
-              >
-                Continue Browsing
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsBagOpen(false)}
+                  className="flex-1 rounded-full border border-hairline py-2.5 text-xs uppercase tracking-[0.16em] text-charcoal hover:border-obsidian transition-colors"
+                >
+                  Continue Browsing
+                </button>
+                <button
+                  type="button"
+                  onClick={clearCart}
+                  className="rounded-full border border-hairline px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-stone hover:border-rose-300 hover:text-rose-700 transition-colors"
+                >
+                  Clear
+                </button>
+              </div>
             </div>
           </div>
         )}
