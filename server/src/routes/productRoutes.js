@@ -99,6 +99,28 @@ router.get("/", async (req, res) => {
   }
 });
 
+// GET /api/products/collections/summary
+router.get("/collections/summary", async (req, res) => {
+  try {
+    if (!isDbConnected()) {
+      const collections = seedProducts.reduce((acc, item) => {
+        acc[item.collectionName] = (acc[item.collectionName] || 0) + 1;
+        return acc;
+      }, {});
+      return res.json({ collections, source: "demo-catalog" });
+    }
+
+    const rows = await Product.aggregate([
+      { $group: { _id: "$collectionName", count: { $sum: 1 } } },
+    ]);
+    const collections = Object.fromEntries(rows.map((r) => [r._id, r.count]));
+    return res.json({ collections, source: "mongodb" });
+  } catch (error) {
+    console.error("[GET /api/products/collections/summary]", error);
+    return res.status(500).json({ error: "Failed to summarize collections." });
+  }
+});
+
 // GET /api/products/:slug
 router.get("/:slug", async (req, res) => {
   try {
