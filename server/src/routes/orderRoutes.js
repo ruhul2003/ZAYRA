@@ -140,8 +140,17 @@ router.get("/:orderNumber", optionalAuth, async (req, res) => {
     if (!order) {
       return res.status(404).json({ error: "Order not found." });
     }
-    if (order.userId && req.user?.id !== order.userId) {
-      return res.status(403).json({ error: "Access denied for this order." });
+
+    const queryEmail = String(req.query?.email || "").trim().toLowerCase();
+    const isOwnerByUser = Boolean(order.userId && req.user?.id === order.userId);
+    const isOwnerByEmail = Boolean(
+      queryEmail && order.customerEmail?.toLowerCase() === queryEmail
+    );
+
+    if (!isOwnerByUser && !isOwnerByEmail) {
+      return res.status(403).json({
+        error: "Please provide the email used at checkout or sign in to view this order.",
+      });
     }
     return res.json({ order });
   } catch (error) {
