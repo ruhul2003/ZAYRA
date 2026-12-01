@@ -3,11 +3,18 @@ import { StoreProvider } from "@/context/StoreContext";
 import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 
 export const metadata = {
   title: "ZAYRA | Contemporary Apparel & Atelier Essentials",
   description:
     "Architectural silhouettes crafted from Italian wool, Japanese cotton twill, and mulberry silk. Contemporary luxury fashion by ZAYRA.",
+  openGraph: {
+    title: "ZAYRA | Contemporary Apparel & Atelier Essentials",
+    description:
+      "Architectural silhouettes crafted from Italian wool, Japanese cotton twill, and mulberry silk.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -27,6 +34,7 @@ export default function RootLayout({ children }) {
           <CartDrawer />
           <main className="flex-1">{children}</main>
           <Footer />
+          <BackToTop />
         </StoreProvider>
       </body>
     </html>
