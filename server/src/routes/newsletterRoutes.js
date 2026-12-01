@@ -4,6 +4,19 @@ import { isDbConnected } from "../config/db.js";
 
 const router = express.Router();
 
+router.get("/status", async (req, res) => {
+  try {
+    if (!isDbConnected()) {
+      return res.json({ subscribers: 0, mode: "demo-fallback" });
+    }
+    const subscribers = await Newsletter.countDocuments();
+    return res.json({ subscribers, mode: "mongodb" });
+  } catch (error) {
+    console.error("[GET /api/newsletter/status]", error);
+    return res.status(500).json({ error: "Failed to check newsletter status." });
+  }
+});
+
 router.post("/", async (req, res) => {
   try {
     const email = String(req.body?.email || "").trim().toLowerCase();
