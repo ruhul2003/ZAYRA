@@ -49,18 +49,21 @@ export default function LookbookSection() {
       </div>
 
       <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {LOOKBOOK_FRAMES.map((frame) => (
+        {LOOKBOOK_FRAMES.map((frame, index) => (
           <Link
             key={frame.title}
             href={frame.href}
             className="group relative flex flex-col overflow-hidden rounded-2xl border border-hairline bg-paper"
           >
-            <div className="aspect-[4/5] overflow-hidden bg-sand">
+            <div className="relative aspect-[4/5] overflow-hidden bg-sand">
               <ProductImage
                 src={frame.image}
                 alt={frame.title}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              <span className="absolute top-3 left-3 rounded-full bg-alabaster/90 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-obsidian">
+                0{index + 1}
+              </span>
             </div>
             <div className="p-5">
               <p className="text-[11px] uppercase tracking-[0.18em] text-terracotta font-medium">
