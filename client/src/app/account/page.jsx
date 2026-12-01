@@ -103,6 +103,20 @@ export default function AccountPage() {
             >
               <Heart className="h-3.5 w-3.5" /> View Saved Wishlist
             </Link>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              <Link
+                href="/orders/track"
+                className="inline-flex items-center justify-center rounded-full border border-hairline py-2 text-[11px] uppercase tracking-[0.14em] text-charcoal hover:border-obsidian transition-colors"
+              >
+                Track Order
+              </Link>
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center rounded-full border border-hairline py-2 text-[11px] uppercase tracking-[0.14em] text-charcoal hover:border-obsidian transition-colors"
+              >
+                Shop New
+              </Link>
+            </div>
           </div>
         </div>
 
