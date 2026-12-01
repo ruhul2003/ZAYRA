@@ -4,6 +4,7 @@ import { fetchProducts } from "@/lib/catalog";
 import HomeCatalogSection from "@/components/HomeCatalogSection";
 import LookbookSection from "@/components/LookbookSection";
 import AtelierBanner from "@/components/AtelierBanner";
+import EditorialQuote from "@/components/EditorialQuote";
 import ProductImage from "@/components/ProductImage";
 
 export const dynamic = "force-dynamic";
@@ -179,6 +180,9 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Editorial House Quote */}
+      <EditorialQuote />
 
       {/* Interactive Seasonal Capsule Grid */}
       <HomeCatalogSection initialProducts={products} />
