@@ -214,6 +214,14 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link
+                href="/about"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-between border-b border-hairline/60 pb-3 text-sm uppercase tracking-[0.16em] text-stone"
+              >
+                Our Story
+                <ArrowRight className="h-4 w-4 text-stone" />
+              </Link>
+              <Link
                 href={session?.user ? "/account" : "/login"}
                 onClick={() => setMobileOpen(false)}
                 className="mt-4 inline-flex items-center justify-center rounded-full bg-obsidian px-5 py-3 text-xs uppercase tracking-[0.18em] text-alabaster"
@@ -251,9 +259,14 @@ export default function Navbar() {
             </div>
 
             <div className="mt-5">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-stone mb-3">
-                {searchTerm.trim() ? "Matching Pieces" : "Curated Suggestions"}
-              </p>
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-stone">
+                  {searchTerm.trim() ? "Matching Pieces" : "Curated Suggestions"}
+                </p>
+                <span className="text-[10px] uppercase tracking-[0.14em] text-stone">
+                  Press ESC to close
+                </span>
+              </div>
               {searchResults.length === 0 ? (
                 <p className="py-8 text-center text-sm text-stone">
                   No garments found matching &ldquo;{searchTerm}&rdquo;.
