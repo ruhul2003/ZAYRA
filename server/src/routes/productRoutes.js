@@ -53,10 +53,10 @@ function filterDemoProducts({ category, collection, search, sort, featured, tren
 // GET /api/products
 router.get("/", async (req, res) => {
   try {
-    const { category, collection, search, sort, featured, trending } = req.query;
+    const { category, collection, search, sort, featured, trending, inStock } = req.query;
 
     if (!isDbConnected()) {
-      const products = filterDemoProducts({
+      let products = filterDemoProducts({
         category,
         collection,
         search,
@@ -64,6 +64,9 @@ router.get("/", async (req, res) => {
         featured,
         trending,
       });
+      if (inStock === "true") {
+        products = products.filter((item) => (item.stock ?? 0) > 0);
+      }
       return res.json({ products, source: "demo-catalog", total: products.length });
     }
 
@@ -76,6 +79,7 @@ router.get("/", async (req, res) => {
     }
     if (featured === "true") query.featured = true;
     if (trending === "true") query.trending = true;
+    if (inStock === "true") query.stock = { $gt: 0 };
     if (search) {
       const regex = new RegExp(search.trim(), "i");
       query.$or = [
