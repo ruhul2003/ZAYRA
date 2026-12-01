@@ -186,6 +186,15 @@ export default function ShopClient({ initialProducts = [] }) {
               </button>
             );
           })}
+          {(category !== "All" || urlCollection || urlSearch || sort !== "featured") && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="ml-2 text-[11px] uppercase tracking-[0.14em] text-stone underline underline-offset-4 hover:text-obsidian"
+            >
+              Reset All
+            </button>
+          )}
         </div>
       </div>
 
