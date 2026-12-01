@@ -19,6 +19,7 @@ import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/api";
 import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function ProductDetailClient({ product, related = [] }) {
   const { addToCart, wishlistSlugs, toggleWishlist, showToast } = useStore();
@@ -43,12 +44,13 @@ export default function ProductDetailClient({ product, related = [] }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href="/shop"
-        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-stone hover:text-obsidian transition-colors"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to Archive
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Shop", href: "/shop" },
+          { label: product.category, href: `/shop?category=${product.category}` },
+          { label: product.name },
+        ]}
+      />
 
       <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* Left Image Gallery */}
@@ -344,6 +346,15 @@ export default function ProductDetailClient({ product, related = [] }) {
                   <tr><td className="py-2.5 font-medium">XL</td><td>106–112</td><td>88–94</td><td>112–118</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div className="mt-5 flex justify-end">
+              <Link
+                href="/size-guide"
+                onClick={() => setSizeGuideOpen(false)}
+                className="text-xs uppercase tracking-[0.16em] text-terracotta underline underline-offset-4"
+              >
+                Open Full Size & Fit Guide
+              </Link>
             </div>
           </div>
         </div>
