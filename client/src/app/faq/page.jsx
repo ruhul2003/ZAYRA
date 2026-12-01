@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
   title: "Client Care & FAQ | ZAYRA",
@@ -27,7 +28,8 @@ const FAQS = [
 export default function FaqPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="border-b border-hairline pb-8">
+      <Breadcrumbs items={[{ label: "Client Care & FAQ" }]} />
+      <div className="mt-4 border-b border-hairline pb-8">
         <p className="text-[11px] uppercase tracking-[0.24em] text-terracotta font-medium">
           Client Care
         </p>
@@ -50,12 +52,26 @@ export default function FaqPage() {
           <p className="text-sm font-semibold text-obsidian">Need personal styling assistance?</p>
           <p className="text-xs text-stone mt-0.5">Reach our concierge at atelier@zayra.studio</p>
         </div>
-        <Link
-          href="/shop"
-          className="w-fit rounded-full bg-obsidian px-6 py-2.5 text-xs uppercase tracking-[0.16em] text-alabaster"
-        >
-          Return to Shop
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/orders/track"
+            className="w-fit rounded-full border border-obsidian px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-obsidian"
+          >
+            Track Order
+          </Link>
+          <Link
+            href="/size-guide"
+            className="w-fit rounded-full border border-obsidian px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-obsidian"
+          >
+            Size Guide
+          </Link>
+          <Link
+            href="/shop"
+            className="w-fit rounded-full bg-obsidian px-6 py-2.5 text-xs uppercase tracking-[0.16em] text-alabaster"
+          >
+            Return to Shop
+          </Link>
+        </div>
       </div>
     </div>
   );
