@@ -447,3 +447,19 @@ export async function fetchCollectionsSummary() {
     return { collections: counts, source: "local-fallback" };
   }
 }
+
+export async function fetchOrderByNumber(orderNumber, email = "") {
+  const qs = email ? `?email=${encodeURIComponent(email)}` : "";
+  const res = await fetch(
+    `${API_URL}/api/orders/${encodeURIComponent(orderNumber)}${qs}`,
+    {
+      credentials: "include",
+      cache: "no-store",
+    }
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || "Unable to locate order.");
+  }
+  return data;
+}
