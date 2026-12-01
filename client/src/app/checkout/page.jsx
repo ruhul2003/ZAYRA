@@ -125,9 +125,21 @@ export default function CheckoutPage() {
                 {confirmedOrder.shippingAddress?.city}, {confirmedOrder.shippingAddress?.country}
               </span>
             </div>
+            {confirmedOrder.note && (
+              <div className="flex justify-between py-1">
+                <span className="text-stone">Delivery Note</span>
+                <span className="text-obsidian">{confirmedOrder.note}</span>
+              </div>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/orders/track"
+              className="rounded-full border border-obsidian px-7 py-3.5 text-xs uppercase tracking-[0.18em] text-obsidian hover:bg-obsidian hover:text-alabaster transition-colors"
+            >
+              Track Order
+            </Link>
             <Link
               href="/shop"
               className="rounded-full bg-obsidian px-7 py-3.5 text-xs uppercase tracking-[0.18em] text-alabaster hover:bg-terracotta transition-colors"
