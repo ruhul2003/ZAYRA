@@ -13,7 +13,7 @@ router.get("/", requireAuth, async (req, res) => {
     const products = slugs.length
       ? await Product.find({ slug: { $in: slugs } }).lean()
       : [];
-    return res.json({ slugs, products });
+    return res.json({ slugs, products, count: slugs.length });
   } catch (error) {
     console.error("[GET /api/wishlist]", error);
     return res.status(500).json({ error: "Failed to load wishlist." });
@@ -42,7 +42,7 @@ router.post("/toggle", requireAuth, async (req, res) => {
     }
     await doc.save();
 
-    return res.json({ slugs: doc.productSlugs, saved: !exists });
+    return res.json({ slugs: doc.productSlugs, saved: !exists, count: doc.productSlugs.length });
   } catch (error) {
     console.error("[POST /api/wishlist/toggle]", error);
     return res.status(500).json({ error: "Failed to update wishlist." });
