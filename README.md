@@ -13,8 +13,8 @@ ZAYRA/
 ├── package.json              # Root scripts (runs API + WEB concurrently)
 ├── client/                   # Next.js 16 + Tailwind v4 JSX storefront (port 3000)
 │   ├── src/
-│   │   ├── app/              # Home, /shop, /lookbook, /about, /faq, /product/[slug], /checkout, /wishlist, /login, /register, /account
-│   │   ├── components/       # Navbar, CartDrawer, ProductCard, Footer, LookbookSection, AtelierBanner, HomeCatalogSection, ProductImage
+│   │   ├── app/              # Home, /shop, /lookbook, /about, /faq, /contact, /sustainability, /size-guide, /orders/track, /product/[slug], /checkout, /wishlist, /login, /register, /account
+│   │   ├── components/       # Navbar, CartDrawer, ProductCard, Footer, LookbookSection, AtelierBanner, EditorialQuote, Breadcrumbs, BackToTop, HomeCatalogSection, ProductImage
 │   │   ├── context/          # StoreContext (bag persistence + wishlist sync + toasts)
 │   │   └── lib/              # auth-client.js, api.js, catalog.js
 └── server/                   # Express 5 + Better Auth + MongoDB API (port 5000)
