@@ -26,6 +26,12 @@ export default function AtelierBanner() {
               Shop Atelier AW26 <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
+              href="/sustainability"
+              className="inline-flex items-center rounded-full border border-white/25 px-6 py-3.5 text-xs uppercase tracking-[0.18em] text-alabaster hover:border-white transition-colors"
+            >
+              Provenance
+            </Link>
+            <Link
               href="/about"
               className="inline-flex items-center rounded-full border border-white/25 px-6 py-3.5 text-xs uppercase tracking-[0.18em] text-alabaster hover:border-white transition-colors"
             >
