@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProductImage from "@/components/ProductImage";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
   title: "Our Story | ZAYRA",
@@ -10,7 +11,8 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
+      <Breadcrumbs items={[{ label: "Our Story" }]} />
+      <div className="mt-4 max-w-3xl">
         <p className="text-[11px] uppercase tracking-[0.24em] text-terracotta font-medium">
           House of ZAYRA
         </p>
@@ -46,12 +48,20 @@ export default function AboutPage() {
               hardware.
             </p>
           </div>
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-2 rounded-full bg-obsidian px-7 py-3.5 text-xs uppercase tracking-[0.18em] text-alabaster hover:bg-terracotta transition-colors"
-          >
-            Explore the Archive <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-2 rounded-full bg-obsidian px-7 py-3.5 text-xs uppercase tracking-[0.18em] text-alabaster hover:bg-terracotta transition-colors"
+            >
+              Explore the Archive <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/sustainability"
+              className="inline-flex items-center rounded-full border border-obsidian px-6 py-3.5 text-xs uppercase tracking-[0.18em] text-obsidian hover:bg-obsidian hover:text-alabaster transition-colors"
+            >
+              Sustainability
+            </Link>
+          </div>
         </div>
       </div>
     </div>
