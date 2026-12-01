@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { fetchProducts } from "@/lib/catalog";
+import { formatPrice } from "@/lib/api";
 import ProductImage from "@/components/ProductImage";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +18,8 @@ export default async function LookbookPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="border-b border-hairline pb-8">
+      <Breadcrumbs items={[{ label: "Lookbook AW26" }]} />
+      <div className="mt-4 border-b border-hairline pb-8">
         <p className="text-[11px] uppercase tracking-[0.24em] text-terracotta font-medium">
           Visual Archive · Season 04
         </p>
@@ -49,7 +52,9 @@ export default async function LookbookPage() {
                   Look {String(idx + 1).padStart(2, "0")} · {item.collectionName}
                 </p>
                 <h2 className="mt-1 font-serif text-2xl text-obsidian">{item.name}</h2>
-                <p className="mt-1 text-xs text-stone">{item.fabric}</p>
+                <p className="mt-1 text-xs text-stone">
+                  {formatPrice(item.price)} · {item.fabric}
+                </p>
               </div>
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline text-obsidian group-hover:bg-obsidian group-hover:text-alabaster transition-colors">
                 <ArrowRight className="h-4 w-4" />
