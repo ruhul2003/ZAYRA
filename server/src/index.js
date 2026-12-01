@@ -12,6 +12,7 @@ import wishlistRoutes from "./routes/wishlistRoutes.js";
 import newsletterRoutes from "./routes/newsletterRoutes.js";
 
 const app = express();
+app.disable("x-powered-by");
 const PORT = Number(process.env.PORT || 5000);
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
