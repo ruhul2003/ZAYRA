@@ -5,7 +5,9 @@ import Link from "next/link";
 import { Heart, ArrowRight, ShoppingBag } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { fetchProducts } from "@/lib/catalog";
+import { formatPrice } from "@/lib/api";
 import ProductCard from "@/components/ProductCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function WishlistPage() {
   const { wishlistSlugs, addToCart } = useStore();
@@ -19,6 +21,7 @@ export default function WishlistPage() {
   }, []);
 
   const savedProducts = allProducts.filter((item) => wishlistSlugs.includes(item.slug));
+  const savedTotal = savedProducts.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
 
   const handleMoveAllToBag = () => {
     savedProducts.forEach((product, idx) => {
@@ -32,12 +35,14 @@ export default function WishlistPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <Breadcrumbs items={[{ label: "Wishlist" }]} />
+      <div className="mt-4 flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[11px] uppercase tracking-[0.24em] text-terracotta">Saved Edit</p>
           <h1 className="mt-1 font-serif text-4xl sm:text-5xl text-obsidian">Your Wishlist</h1>
           <p className="mt-2 text-sm text-stone">
             {savedProducts.length} saved {savedProducts.length === 1 ? "piece" : "pieces"}
+            {savedProducts.length > 0 ? ` · Total ${formatPrice(savedTotal)}` : ""}
           </p>
         </div>
         {savedProducts.length > 0 && (
