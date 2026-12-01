@@ -140,8 +140,13 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/checkout" className="hover:text-white transition-colors">
-                    Checkout & Bag
+                  <Link href="/orders/track" className="hover:text-white transition-colors">
+                    Track Order
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/size-guide" className="hover:text-white transition-colors">
+                    Size & Fit Guide
                   </Link>
                 </li>
                 <li>
@@ -150,8 +155,18 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/sustainability" className="hover:text-white transition-colors">
+                    Sustainability
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about" className="hover:text-white transition-colors">
                     Our Story
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="hover:text-white transition-colors">
+                    Client Concierge
                   </Link>
                 </li>
               </ul>
